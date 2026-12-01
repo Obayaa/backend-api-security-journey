@@ -8,9 +8,10 @@ accounts_db = {
     "ACC002": {"owner": "Kwame Boateng", "balance": 3200.00},
 }
 
-class DepositRequest(BaseModel):
+class TransactionRequest(BaseModel):
     account_id: str
     amount: float = Field(..., gt=0, description="Must be greater than zero")
+
 
 @app.get("/")
 def health_check():
@@ -23,7 +24,7 @@ def get_account(account_id: str):
     return {"account_id": account_id, **accounts_db[account_id]}
 
 @app.post("/accounts/deposit")
-def deposit_funds(payload: DepositRequest):
+def deposit_funds(payload: TransactionRequest):
     if payload.account_id not in accounts_db:
         raise HTTPException(status_code=404, detail="Account not found")
     accounts_db[payload.account_id]["balance"] += payload.amount
@@ -31,3 +32,15 @@ def deposit_funds(payload: DepositRequest):
         "message": "Deposit successful",
         "new_balance": accounts_db[payload.account_id]["balance"],
     }
+@app.post("/accounts/withdraw")
+def withdraw_funds(payload: TransactionRequest):
+    if payload.account_id not in accounts_db:
+        raise HTTPException(status_code=404, detail="Account not found")
+    if accounts_db[payload.account_id]["balance"] < payload.amount:
+        raise HTTPException(status_code=400, detail="Insufficient funds")
+    accounts_db[payload.account_id]["balance"] -= payload.amount
+
+    return {
+        "message": "Withdrawal successful",
+        "new_balance": accounts_db[payload.account_id]["balance"],
+    }    
