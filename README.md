@@ -14,6 +14,21 @@ Documenting my progression from frontend engineering to backend systems, API arc
 
 ### Week 1: Mini Banking API Foundations & Defensive Validation (`week-01-basics/`)
 
+#### How to Run
+
+```bash
+# from the project root, activate the virtual environment
+source .venv/Scripts/activate   # Windows (Git Bash)
+# .venv\Scripts\activate        # Windows (PowerShell / CMD)
+# source .venv/bin/activate     # macOS/Linux
+
+# start the dev server (auto-reloads on save)
+cd week-01-basics
+fastapi dev main.py
+```
+
+Then open http://127.0.0.1:8000/docs to test the endpoints in Swagger UI.
+
 #### What I Built & Refactored
 
 - Initialized a Python 3.11 virtual environment (`.venv`) and built my first FastAPI application (`main.py`) running on Uvicorn.
