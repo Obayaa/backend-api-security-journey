@@ -1,6 +1,6 @@
 # Backend & API Security Journey (Dec 2026 – Sept 2027)
 
-Documenting my progression from frontend engineering to backend systems, API architecture, and application security ahead of my MSc in Information Security Management. If i am fast enough, we might complete this before the set date.
+Documenting my progression from frontend engineering to backend systems, API architecture, and application security ahead of my MSc in Information Security Management. If I am fast enough, we might complete this before the set date.
 
 ## Roadmap Tracker
 
