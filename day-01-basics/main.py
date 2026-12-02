@@ -1,7 +1,7 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
-app = FastAPI(title="Mini Banking API - Week 1")
+app = FastAPI(title="Mini Banking API - Day 1")
 
 accounts_db = {
     "ACC001": {"owner": "Ama Mensah", "balance": 1500.00},
@@ -15,7 +15,7 @@ class TransactionRequest(BaseModel):
 
 @app.get("/")
 def health_check():
-    return{"status": "online", "message": "Banking API Week 1 running"}
+    return {"status": "online", "message": "Banking API Day 1 running"}
 
 @app.get("/accounts/{account_id}")
 def get_account(account_id: str):
@@ -32,6 +32,7 @@ def deposit_funds(payload: TransactionRequest):
         "message": "Deposit successful",
         "new_balance": accounts_db[payload.account_id]["balance"],
     }
+
 @app.post("/accounts/withdraw")
 def withdraw_funds(payload: TransactionRequest):
     if payload.account_id not in accounts_db:
@@ -43,4 +44,4 @@ def withdraw_funds(payload: TransactionRequest):
     return {
         "message": "Withdrawal successful",
         "new_balance": accounts_db[payload.account_id]["balance"],
-    }    
+    }
